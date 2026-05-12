@@ -1,0 +1,37 @@
+info:
+  name: Criar produtos
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: |-
+    app.MapPost("/produtos", (Produto produtoReq) =>
+    {
+        produtos.Add(produtoReq);
+        return Results.Ok(produtoReq);
+    });
+    http://localhost:5263/produtos
+  body:
+    type: json
+    data: |-
+      {
+        "Id": 4,
+        "Nome": "Café"
+        
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        {
+          id: 4
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

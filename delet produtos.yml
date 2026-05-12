@@ -1,0 +1,15 @@
+info:
+  name: delet produtos
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:5263/produtos
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
